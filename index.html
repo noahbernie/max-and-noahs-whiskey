@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Max & Noah's - Premium Whiskey</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #1a1410 0%, #2d1810 100%);
+            color: #f4e4c1;
+            line-height: 1.6;
+        }
+        
+        header {
+            background: rgba(0,0,0,0.8);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+        
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #d4af37;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            color: #f4e4c1;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #d4af37;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)),
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800"><rect fill="%23332211" width="1200" height="800"/><circle fill="%23d4af37" opacity="0.1" cx="600" cy="400" r="300"/></svg>');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #d4af37;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.7);
+        }
+        
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            background: linear-gradient(45deg, #d4af37, #b8941f);
+            color: #1a1410;
+            padding: 1rem 2rem;
+            font-size: 1.2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: transform 0.3s;
+            font-weight: bold;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(212, 175, 55, 0.4);
+        }
+        
+        .section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .section h2 {
+            font-size: 3rem;
+            color: #d4af37;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .product-card {
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            transition: transform 0.3s;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        
+        .product-card h3 {
+            color: #d4af37;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        
+        .product-card p {
+            margin-bottom: 1.5rem;
+            opacity: 0.8;
+        }
+        
+        .price {
+            font-size: 1.5rem;
+            color: #d4af37;
+            font-weight: bold;
+        }
+        
+        .story {
+            background: rgba(0,0,0,0.3);
+            padding: 5rem 2rem;
+        }
+        
+        .story-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        footer {
+            background: rgba(0,0,0,0.8);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 5rem;
+        }
+        
+        .contact-info {
+            margin-bottom: 2rem;
+        }
+        
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .social-links a {
+            color: #d4af37;
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: opacity 0.3s;
+        }
+        
+        .social-links a:hover {
+            opacity: 0.7;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Max & Noah's</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#products">Collection</a></li>
+                <li><a href="#story">Our Story</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Max & Noah's</h1>
+            <p>Crafting Excellence Since Day One</p>
+            <a href="#products" class="cta-button">Explore Our Collection</a>
+        </div>
+    </section>
+
+    <section class="section" id="products">
+        <h2>Premium Collection</h2>
+        <div class="products">
+            <div class="product-card">
+                <h3>Founders Reserve</h3>
+                <p>Our flagship blend, aged to perfection with notes of vanilla, oak, and caramel. A smooth finish that embodies the spirit of friendship and craftsmanship.</p>
+                <div class="price">$89</div>
+            </div>
+            <div class="product-card">
+                <h3>Heritage Blend</h3>
+                <p>A tribute to tradition, this whiskey combines time-honored techniques with modern innovation. Rich, complex flavors with a warming finish.</p>
+                <div class="price">$125</div>
+            </div>
+            <div class="product-card">
+                <h3>Limited Edition</h3>
+                <p>Small batch perfection. Each bottle is numbered and represents the pinnacle of our distilling artistry. Only 500 bottles available.</p>
+                <div class="price">$199</div>
+            </div>
+        </div>
+    </section>
+
+    <div class="story" id="story">
+        <div class="story-content">
+            <h2>Our Story</h2>
+            <p>Max & Noah's began as a friendship forged over shared dreams and countless evenings discussing the perfect whiskey. What started in a garage with a vision has grown into a premium brand that honors tradition while embracing innovation.</p>
+            <p>Every bottle tells the story of two friends who refused to settle for ordinary. We source the finest grains, use traditional distilling methods, and age our whiskey in charred American oak barrels to create something truly extraordinary.</p>
+            <p>When you drink Max & Noah's, you're not just enjoying whiskey – you're experiencing a piece of our journey, our passion, and our commitment to excellence.</p>
+        </div>
+    </div>
+
+    <footer id="contact">
+        <div class="contact-info">
+            <h3>Contact Us</h3>
+            <p>Email: info@maxandnoahs.com</p>
+            <p>Phone: (555) 123-WHISKEY</p>
+            <p>Distillery Tours Available by Appointment</p>
+        </div>
+        <div class="social-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">Twitter</a>
+        </div>
+        <p style="margin-top: 2rem; opacity: 0.6;">© 2026 Max & Noah's Premium Whiskey. All rights reserved.</p>
+    </footer>
+</body>
+</html>
